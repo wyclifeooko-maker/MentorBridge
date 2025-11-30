@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CV</title>
+    <style>
+        body { font-family: Arial; padding: 30px; }
+        h2 { border-bottom: 2px solid black; }
+    </style>
+</head>
+<body>
+
+<h2>{{ cv.full_name }}</h2>
+<p>Email: {{ cv.email }} | Phone: {{ cv.phone }}</p>
+
+<h4>Education</h4>
+<p>{{ cv.education }}</p>
+
+<h4>Experience</h4>
+<p>{{ cv.experience }}</p>
+
+<h4>Skills</h4>
+<p>{{ cv.skills }}</p>
+
+</body>
+</html>

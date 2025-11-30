@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>{{ cv.full_name }}</h2>
+
+<p>Email: {{ cv.email }}</p>
+<p>Phone: {{ cv.phone }}</p>
+
+<h5>Education</h5>
+<p>{{ cv.education }}</p>
+
+<h5>Experience</h5>
+<p>{{ cv.experience }}</p>
+
+<h5>Skills</h5>
+<p>{{ cv.skills }}</p>
+
+<a href="{% url 'mpesa_payment' cv.id %}" class="btn btn-success">
+    Pay & Download CV
+</a>
+
+{% endblock %}

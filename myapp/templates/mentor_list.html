@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mentors</h2>
+<form method="get" class="mb-3">
+    <input name="q" value="{{ q }}" placeholder="Search mentors by name or skills" class="form-control" />
+</form>
+<ul class="list-group">
+    {% for m in mentors %}
+    <li class="list-group-item">
+        <h5>{{ m.full_name }}</h5>
+        <p>{{ m.bio|default:"No bio available" }}</p>
+        {% if user.is_authenticated %}
+        <a href="{% url 'myapp:send_request' m.id %}" class="btn btn-primary btn-sm">Request Mentorship</a>
+        {% else %}
+        <a href="{% url 'myapp:signup' %}" class="btn btn-secondary btn-sm">Sign up to request</a>
+        {% endif %}
+    </li>
+    {% empty %}
+    <li class="list-group-item">No mentors found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

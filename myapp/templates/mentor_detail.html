@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>{{ mentor.user.username }}</h2>
+
+<p><strong>Profession:</strong> {{ mentor.profession }}</p>
+<p><strong>Experience:</strong> {{ mentor.experience }} Years</p>
+<p><strong>Bio:</strong> {{ mentor.bio }}</p>
+
+<a href="{% url 'send_request' mentor.id %}" class="btn btn-success">
+    Request Mentorship
+</a>
+
+{% endblock %}

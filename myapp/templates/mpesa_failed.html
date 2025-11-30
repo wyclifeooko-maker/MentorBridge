@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Payment Failed</h2>
+
+<p>Your payment could not be completed.</p>
+
+<a href="{% url 'cv_list' %}" class="btn btn-danger">Try Again</a>
+
+{% endblock %}
